@@ -22,7 +22,7 @@ const ALLOWED_EMAILS = [
   'email4@example.com',
   'email5@example.com',
 ];
-const COMPANY = 'Visual Rhyme Pvt. Ltd.';
+const COMPANY = 'Visual Rhyme';
 
 // =============================================================================
 
