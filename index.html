@@ -2,6 +2,27 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
+<!-- Content-Security-Policy. A <meta> is the ONLY route here: GitHub Pages serves this
+     file statically and cannot set HTTP headers. DO NOT TIGHTEN WITHOUT RE-TESTING BOTH
+     APP LOAD AND DOCUMENT PRINTING - a CSP that breaks printing is worse than no CSP.
+       script-src  'unsafe-inline' is REQUIRED, not laziness: vendor/babel.min.js compiles the
+                   `script type="text/babel"` blocks at runtime and injects the output as an
+                   inline `script` element, and each print popup carries an inline window.print()
+                   bootstrap. A nonce cannot work in a static file (it would be public, and it
+                   would also switch off 'unsafe-inline'). 'unsafe-eval' is deliberately NOT
+                   granted - verified zero eval()/Function() in every vendor/*.js bundle.
+       style-src   inline `style` blocks + `style=""` attributes in the generated print HTML,
+                   plus the Google Fonts stylesheet.
+       font-src    fonts.gstatic.com is where the fonts.googleapis.com css2 response points.
+       img-src     data: covers the base64 brand logo and the 3D canvas snapshot (toDataURL)
+                   embedded in printed documents.
+       connect-src this is the directive doing the real work - it confines every fetch/XHR/
+                   beacon to this origin and the Apps Script endpoint (script.googleusercontent
+                   .com is the 302 target Apps Script redirects POSTs to), so injected script
+                   cannot exfiltrate pricing or lead data to an attacker origin.
+     The print popups (window.open "" + document.write, and the mobile blob: URL branch) both
+     INHERIT this policy, so everything above is written to keep them working. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Pixel Quote Max — Visual Rhyme</title>
 <link rel="icon" type="image/png" href="icon-192.png" />
