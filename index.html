@@ -218,7 +218,7 @@ function Metric({label,value,unit,accent,sub}){
 }
 
 /* ───────── drawings ───────── */
-function PlanDrawing({chord,R,sag,cabCountW,curveType}){
+function PlanDrawing({chord,R,sag,cabCountW,curveType,sx=""}){
   const W=560,H=320,pad=50, scale=(W-2*pad)/chord, cx=W/2;
   const isOuter=curveType==="outer";
   const wallY=isOuter?H-pad-30:pad+30, viewerY=isOuter?44:H-14, apexDir=isOuter?-1:1, half=chord/2;
@@ -230,11 +230,11 @@ function PlanDrawing({chord,R,sag,cabCountW,curveType}){
   const struts=[.25,.5,.75].map(t=>{const p=arcPoint(t);const wx=cx+(-half+t*chord)*scale;return{from:{x:wx,y:wallY},to:p};});
   return (
     <svg viewBox={`0 0 ${W} ${H}`} style={{width:"100%",height:"auto",display:"block"}}>
-      <defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke={C.line} strokeWidth="0.5" opacity="0.4"/></pattern>
-      <pattern id="wh" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke={C.wall} strokeWidth="1.5"/></pattern></defs>
-      <rect width={W} height={H} fill={C.navyLight}/><rect width={W} height={H} fill="url(#grid)"/>
+      <defs><pattern id={`grid${sx}`} width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke={C.line} strokeWidth="0.5" opacity="0.4"/></pattern>
+      <pattern id={`wh${sx}`} width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke={C.wall} strokeWidth="1.5"/></pattern></defs>
+      <rect width={W} height={H} fill={C.navyLight}/><rect width={W} height={H} fill={`url(#grid${sx})`}/>
       <text x={pad} y={18} fontSize="10" fill={C.lavender} opacity="0.7" fontWeight="600" letterSpacing="2">PLAN · {isOuter?"OUTER":"INNER"}</text>
-      <rect x={x1-30} y={isOuter?wallY:wallY-14} width={chord*scale+60} height={14} fill="url(#wh)" opacity="0.7"/>
+      <rect x={x1-30} y={isOuter?wallY:wallY-14} width={chord*scale+60} height={14} fill={`url(#wh${sx})`} opacity="0.7"/>
       <line x1={x1-30} y1={wallY} x2={x2+30} y2={wallY} stroke={C.wall} strokeWidth="2"/>
       <text x={cx} y={isOuter?wallY+28:wallY-20} textAnchor="middle" fontSize="10" fill={C.wall} fontWeight="700" letterSpacing="1.5">BUILDING WALL</text>
       <text x={cx} y={viewerY} textAnchor="middle" fontSize="11" fill={C.amber} fontWeight="700" letterSpacing="1.5">{isOuter?"↑ VIEWER / STREET":"↓ VIEWER"}</text>
@@ -250,21 +250,21 @@ function PlanDrawing({chord,R,sag,cabCountW,curveType}){
     </svg>
   );
 }
-function ElevationDrawing({wmm,hmm,cabCountW,cabCountH,modPerCabW,modPerCabH,accent}){
+function ElevationDrawing({wmm,hmm,cabCountW,cabCountH,modPerCabW,modPerCabH,accent,sx=""}){
   const W=560,H=320,pad=30, aspect=wmm/hmm;
   let dW=W-2*pad, dH=dW/aspect; if(dH>H-2*pad-40){dH=H-2*pad-40;dW=dH*aspect;}
   const x0=(W-dW)/2,y0=44, cpw=dW/cabCountW, cph=dH/cabCountH, cabs=[];
   for(let r=0;r<cabCountH;r++)for(let c=0;c<cabCountW;c++)cabs.push({x:x0+c*cpw,y:y0+r*cph,idx:r*cabCountW+c+1});
   return (
     <svg viewBox={`0 0 ${W} ${H}`} style={{width:"100%",height:"auto",display:"block"}}>
-      <defs><pattern id="grid2" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke={C.line} strokeWidth="0.5" opacity="0.4"/></pattern>
-      <linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor={C.purple} stopOpacity="0.45"/><stop offset="100%" stopColor={C.magenta} stopOpacity="0.25"/></linearGradient></defs>
-      <rect width={W} height={H} fill={C.navyLight}/><rect width={W} height={H} fill="url(#grid2)"/>
+      <defs><pattern id={`grid2${sx}`} width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke={C.line} strokeWidth="0.5" opacity="0.4"/></pattern>
+      <linearGradient id={`cg${sx}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor={C.purple} stopOpacity="0.45"/><stop offset="100%" stopColor={C.magenta} stopOpacity="0.25"/></linearGradient></defs>
+      <rect width={W} height={H} fill={C.navyLight}/><rect width={W} height={H} fill={`url(#grid2${sx})`}/>
       <text x={pad} y={24} fontSize="10" fill={C.lavender} opacity="0.7" fontWeight="600" letterSpacing="2">FRONT ELEVATION · VIEWER PERSPECTIVE</text>
       <rect x={x0-2} y={y0-2} width={dW+4} height={dH+4} fill="none" stroke={accent||C.amber} strokeWidth="1.5"/>
       {cabs.map((cb,i)=>(
         <g key={i}>
-          <rect x={cb.x} y={cb.y} width={cpw} height={cph} fill="url(#cg)" stroke={C.magenta} strokeWidth="0.8"/>
+          <rect x={cb.x} y={cb.y} width={cpw} height={cph} fill={`url(#cg${sx})`} stroke={C.magenta} strokeWidth="0.8"/>
           {[...Array(Math.max(0,modPerCabW-1))].map((_,j)=>(<line key={"v"+j} x1={cb.x+((j+1)*cpw)/modPerCabW} y1={cb.y} x2={cb.x+((j+1)*cpw)/modPerCabW} y2={cb.y+cph} stroke={C.lavender} strokeWidth="0.4" opacity="0.5"/>))}
           {[...Array(Math.max(0,modPerCabH-1))].map((_,j)=>(<line key={"h"+j} x1={cb.x} y1={cb.y+((j+1)*cph)/modPerCabH} x2={cb.x+cpw} y2={cb.y+((j+1)*cph)/modPerCabH} stroke={C.lavender} strokeWidth="0.4" opacity="0.5"/>))}
           {cpw>34&&<text x={cb.x+cpw/2} y={cb.y+cph/2+3} textAnchor="middle" fontSize="9" fill={C.cream} fontFamily={MO} opacity="0.85">C{cb.idx}</text>}
@@ -275,17 +275,17 @@ function ElevationDrawing({wmm,hmm,cabCountW,cabCountH,modPerCabW,modPerCabH,acc
     </svg>
   );
 }
-function SectionDrawing({sag,curveType}){
+function SectionDrawing({sag,curveType,sx=""}){
   const W=340,H=320, isOuter=curveType==="outer", wallX=60;
   const sagScale=Math.min(160/Math.max(sag,100),0.35), vSag=Math.max(sag*sagScale,30);
   const faceX=wallX+(isOuter?vSag:vSag), topY=60, botY=H-80;
   return (
     <svg viewBox={`0 0 ${W} ${H}`} style={{width:"100%",height:"auto",display:"block"}}>
-      <defs><pattern id="grid3" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke={C.line} strokeWidth="0.5" opacity="0.4"/></pattern>
-      <pattern id="wh2" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke={C.wall} strokeWidth="1.2"/></pattern></defs>
-      <rect width={W} height={H} fill={C.navyLight}/><rect width={W} height={H} fill="url(#grid3)"/>
+      <defs><pattern id={`grid3${sx}`} width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke={C.line} strokeWidth="0.5" opacity="0.4"/></pattern>
+      <pattern id={`wh2${sx}`} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke={C.wall} strokeWidth="1.2"/></pattern></defs>
+      <rect width={W} height={H} fill={C.navyLight}/><rect width={W} height={H} fill={`url(#grid3${sx})`}/>
       <text x={20} y={22} fontSize="10" fill={C.lavender} opacity="0.7" fontWeight="600" letterSpacing="2">SIDE SECTION</text>
-      <rect x={wallX-16} y={topY-30} width={16} height={botY-topY+50} fill="url(#wh2)" opacity="0.8"/>
+      <rect x={wallX-16} y={topY-30} width={16} height={botY-topY+50} fill={`url(#wh2${sx})`} opacity="0.8"/>
       <line x1={wallX} y1={topY-30} x2={wallX} y2={botY+20} stroke={C.wall} strokeWidth="2.5"/>
       <text x={wallX-22} y={(topY+botY)/2} textAnchor="middle" fontSize="9" fill={C.wall} fontWeight="700" transform={`rotate(-90 ${wallX-22} ${(topY+botY)/2})`}>BUILDING WALL</text>
       <line x1={faceX-8} y1={topY-10} x2={faceX-8} y2={botY+10} stroke={C.amber} strokeWidth="2"/>
@@ -934,7 +934,7 @@ function PrintSheet({r,meta,preview,threeDSnapshot}){
         </table>
 
         <div className="mock">
-          <ElevationDrawing wmm={r.builtWmm} hmm={r.builtHmm} cabCountW={r.cabCountW} cabCountH={r.cabCountH} modPerCabW={r.modPerCabW} modPerCabH={r.modPerCabH}/>
+          <ElevationDrawing wmm={r.builtWmm} hmm={r.builtHmm} cabCountW={r.cabCountW} cabCountH={r.cabCountH} modPerCabW={r.modPerCabW} modPerCabH={r.modPerCabH} sx="-p"/>
         </div>
         <div className="mockcap">Front elevation · {r.cabCountW} × {r.cabCountH} = {r.totalCabs} cabinets · {num(r.totalMods)} modules · scale 1:80</div>
 
@@ -942,13 +942,13 @@ function PrintSheet({r,meta,preview,threeDSnapshot}){
           <div className="two" style={{marginTop:"2mm"}}>
             <div>
               <div className="mock">
-                <PlanDrawing chord={cv.chordMm} R={cv.R} sag={cv.sag} cabCountW={r.cabCountW} curveType={cv.curveType}/>
+                <PlanDrawing chord={cv.chordMm} R={cv.R} sag={cv.sag} cabCountW={r.cabCountW} curveType={cv.curveType} sx="-p"/>
               </div>
               <div className="mockcap">Plan · R = {num(cv.R/1000,2)} m · Sag = {num(cv.sag,0)} mm</div>
             </div>
             <div>
               <div className="mock">
-                <SectionDrawing sag={cv.sag} curveType={cv.curveType}/>
+                <SectionDrawing sag={cv.sag} curveType={cv.curveType} sx="-p"/>
               </div>
               <div className="mockcap">Section · {cv.curveType==="outer"?"Outer / Convex":"Inner / Concave"}</div>
             </div>
