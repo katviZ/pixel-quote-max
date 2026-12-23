@@ -210,6 +210,18 @@ ok("opt quote built matches opt fit", qOpt.totalCabs === optFit.cabCountW * optF
    "qOpt="+qOpt.totalCabs+" ("+qOpt.cabCountW+"×"+qOpt.cabCountH+") vs fit="+(optFit.cabCountW*optFit.cabCountH)+" ("+optFit.cabCountW+"×"+optFit.cabCountH+") builtMm="+optFit.builtWmm+"×"+optFit.builtHmm+" → ft "+(optFit.builtWmm/304.8).toFixed(8)+"×"+(optFit.builtHmm/304.8).toFixed(8));
 console.log("     → cosmo 11x8 manual cab0/native: nearest "+nearFit.cabCountW+"×"+nearFit.cabCountH+" = "+PQM.fmtINR(qNear.grandTotal)+" · optimal "+optFit.cabCountW+"×"+optFit.cabCountH+" = "+PQM.fmtINR(qOpt.grandTotal));
 
+console.log("\n\u2500\u2500 Fallback price block (index.html) \u2500\u2500");
+{
+  const html = readFileSync(new URL("./index.html", import.meta.url), "utf8");
+  const m = html.match(/<script type="application\/xml" id="fallback-db">([\s\S]*?)<\/script>/);
+  ok("fallback-db block present", !!m);
+  const fdb = PQM.parseDbXml(m[1]);
+  ok("fallback install 40 sqft = 300", PQM.installRate(fdb, 40) === 300);
+  ok("fallback install 100 sqft = 300", PQM.installRate(fdb, 100) === 300);
+  ok("fallback install 500 sqft = 300", PQM.installRate(fdb, 500) === 300);
+  ok("fallback has no 28% GST", !/gst="28"/.test(m[1]));
+}
+
 console.log("\n────────────────────────────");
 console.log(`  RESULT: ${pass} passed, ${fail} failed`);
 console.log("────────────────────────────\n");
