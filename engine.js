@@ -69,7 +69,7 @@
     if (lo && hi && lo.pp !== hi.pp) {
       const r = (pp - lo.pp) / (hi.pp - lo.pp);
       const rate = round(lo.rate + (hi.rate - lo.rate) * r);
-      return { rate, gst: pp <= 1.56 ? 28 : 18, sku: "Custom " + pp + "mm" };
+      return { rate, gst: 18, sku: "Custom " + pp + "mm" };
     }
     const one = lo || hi;
     return { rate: one.rate, gst: one.gst, sku: "Custom " + pp + "mm" };
