@@ -43,8 +43,8 @@ ok("interp P3.5 = 6375 (between 7250 & 5500)", interp.rate === 6375, "got " + in
 ok("mini ctrl 2 ports = 25000", PQM.controllerPrice(db, 2, false) === 25000);
 ok("micro ctrl 4 ports = 150000", PQM.controllerPrice(db, 4, true) === 150000);
 ok("install <50sqft = 300", PQM.installRate(db, 40) === 300);
-ok("install 100sqft = 200", PQM.installRate(db, 100) === 200);
-ok("install 500sqft = 150", PQM.installRate(db, 500) === 150);
+ok("install 100sqft = 300", PQM.installRate(db, 100) === 300);
+ok("install 500sqft = 300", PQM.installRate(db, 500) === 300);
 
 console.log("\n── 3 · FLAT quote (outdoor P4, 12×8 ft, 960² cab) ──");
 const flat = PQM.computeQuote(
@@ -107,7 +107,7 @@ ok("tiny screen still ≥1 cabinet", tiny.cabCountW >= 1 && tiny.cabCountH >= 1)
 ok("tiny screen ≥1 port", tiny.ports >= 1);
 const big = PQM.computeQuote({ mode: "flat", productId: "outdoor", pitch: 6.67, widthFt: 60, heightFt: 30, cabIndex: 2 }, db);
 noNaN(big, "big");
-ok("big screen uses install 150 tier", big.lines[2].rate === 150);
+ok("big screen uses install 300 flat", big.lines[2].rate === 300);
 ok("quoteRef format VR-YYYY-####", /^VR-\d{4}-\d{4}$/.test(PQM.quoteRef()));
 
 console.log("\n── 7 · Smart fit-finder ──");

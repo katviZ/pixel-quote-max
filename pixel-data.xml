@@ -23,8 +23,8 @@
   <!-- Installation rate (INR/sqft) by total built area -->
   <installTiers>
     <tier maxArea="50"     rate="300" />
-    <tier maxArea="150"    rate="200" />
-    <tier maxArea="999999" rate="150" />
+    <tier maxArea="150"    rate="300" />
+    <tier maxArea="999999" rate="300" />
   </installTiers>
 
   <!-- Video controller price (INR) by required port count -->
